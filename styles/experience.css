@@ -684,7 +684,6 @@ body.aquarium-open { overflow: hidden; }
   cursor: pointer;
 }
 .faq-filters button:is(:hover, [aria-pressed="true"]) { background: var(--orange); border-color: var(--orange); }
-.faq-example { margin-top: .65rem; color: var(--muted); font-size: .82rem; }
 .faq-questions details { border-top: 1px solid #216681a5; }
 .faq-questions { border-bottom: 1px solid #216681a5; align-self: start; }
 .faq-questions summary {
@@ -799,17 +798,22 @@ body.aquarium-open { overflow: hidden; }
 .footer-contact, .footer-socials { display: flex; flex-wrap: wrap; align-items: center; }
 .footer-contact { gap: .23rem .8rem; margin-top: .27rem; }
 .footer-socials { gap: .35rem; margin-top: .7rem; }
-.footer-socials a {
+.footer-socials a, .footer-contact a, .footer-column .footer-route {
   display: inline-flex;
   align-items: center;
   gap: .28rem;
+  min-height: 1.8rem;
   padding: .26rem .52rem;
   border: 1px solid #a7c9cc67;
   border-radius: 999px;
   font-size: .74rem;
   font-weight: 740;
 }
-.footer-socials a:hover { border-color: var(--orange); background: var(--orange); color: var(--ink); }
+.footer-socials a:hover, .footer-contact a:hover, .footer-column .footer-route:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--ink);
+}
 .footer-socials svg { width: .95rem; height: .95rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .footer-base {
   display: flex;

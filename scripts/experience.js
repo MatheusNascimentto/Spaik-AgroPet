@@ -250,8 +250,6 @@ export function initFaq() {
       item.hidden = topic !== 'todos' && item.dataset.topic !== topic;
       if (item.hidden) item.open = false;
     });
-    const visible = items.filter((item) => !item.hidden);
-    if (visible.some((item) => item.open)) react(topic);
-    else visible[0].open = true;
+    react(topic);
   }));
 }

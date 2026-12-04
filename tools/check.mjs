@@ -44,6 +44,7 @@ assert(home.includes('O cuidado que<br>seu pet merece<br>está aqui.') && home.i
 assert(home.includes('fachada-ilustrada.webp') && home.includes('cupom-ilustrado.webp'));
 assert(home.includes('id="spike-welcome-title">Oi, eu sou <em>o Spaik!</em>'));
 assert(home.includes('Ele deu nome à Spaik.') && home.includes('data-story-view="mascote"'));
+assert(!home.includes('Perguntas de exemplo') && !/<details name="spaik-duvidas"[^>]*\sopen\b/.test(home));
 assert(!home.match(/<meta property="og:(?:title|description)"[^>]*Capão Bonito/));
 const shareOrigin = config.domain || config.socialOrigin;
 if (shareOrigin) {
@@ -70,6 +71,7 @@ assert(delivery.includes('Consultar entrega') && delivery.includes('data-deliver
 const productContent = products.match(/<main\b[\s\S]*?<\/main>/)[0];
 assert(productContent.includes('O que seu pet precisa hoje?'));
 assert.equal((productContent.match(/<details name="catalogo"/g) || []).length, config.featured.length + config.categories.length);
+assert(!/<details name="catalogo"[^>]*\sopen\b/.test(productContent));
 assert(['acessorios', 'farmacia', 'higiene'].every((id) => productContent.includes('catalogo-' + id + '.webp')));
 const ctas = [...productContent.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((match) => new URL(match[1]));
 assert.equal(ctas.length, config.featured.length + config.categories.length);

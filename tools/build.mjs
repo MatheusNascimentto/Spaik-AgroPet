@@ -59,8 +59,8 @@ const templateData = {
     '<a class="home-tile" href="' + (id === 'aquarismo' ? '/aquarismo/' : '/produtos/#' + html(id)) + '">' +
     '<span class="tile-photo"><img src="' + html(image) + '" alt="" width="508" height="508" loading="lazy"></span>' +
     '<span class="tile-label">' + html(name) + '</span></a>').join('\n'),
-  catalog: catalog.map(({id, name, catalogName = name, image, summary, description, message}, index) =>
-    '<details name="catalogo" id="' + html(id) + '"' + (index === 0 ? ' open' : '') + '>' +
+  catalog: catalog.map(({id, name, catalogName = name, image, summary, description, message}) =>
+    '<details name="catalogo" id="' + html(id) + '">' +
     '<summary><img class="catalog-thumbnail" src="' + html(image) + '" alt="" width="84" height="51" decoding="async">' +
     '<span class="catalog-name">' + html(catalogName) + '</span><span class="catalog-summary">' + html(summary) + '</span>' +
     '<span class="catalog-expand" aria-hidden="true"><span>+</span></span></summary>' +
