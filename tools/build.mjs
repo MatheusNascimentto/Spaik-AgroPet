@@ -49,6 +49,7 @@ const templateData = {
   whatsapp: html(chat('Gostaria de saber mais sobre os produtos de vocês.')),
   delivery: html(chat('Gostaria de consultar a entrega para o meu bairro.')),
   aquariumContact: html(chat('Quero consultar os itens de aquarismo.')),
+  firstPurchase: html(chat('Gostaria de saber as condições para a primeira compra.')),
   interior: html(media.interior),
   interiorAlt: media.illustrative ? '' : 'Interior da Spaik AgroPet, com prateleiras de produtos para pets.',
   address: html(address.street) + '<br>' + html(address.district + ' · ' + address.city + ' – ' + address.region) +

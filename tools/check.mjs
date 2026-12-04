@@ -42,6 +42,8 @@ await Promise.all([...assets].map((path) => access(new URL(path, dist))));
 
 assert(home.includes('O cuidado que<br>seu pet merece<br>está aqui.') && home.includes('id="duvidas"'));
 assert(home.includes('fachada-ilustrada.webp') && home.includes('cupom-ilustrado.webp'));
+assert(home.includes('Primeira<br>compra') && !/SPAIK-DEMO|Cupom de exemplo/i.test(home));
+assert([...pages.values()].every((page) => !page.match(/<header class="site-header"[\s\S]*?Cupons[\s\S]*?<\/header>/)));
 assert(home.includes('id="spike-welcome-title">Oi, eu sou <em>o Spaik!</em>'));
 assert(home.includes('Ele deu nome à Spaik.') && home.includes('data-story-view="mascote"'));
 assert(!home.includes('Perguntas de exemplo') && !/<details name="spaik-duvidas"[^>]*\sopen\b/.test(home));
@@ -60,7 +62,7 @@ assert(!home.includes('home-delivery-title'));
 assert.equal((home.match(/\sdata-slide\b(?=\s)/g) || []).length, 3);
 assert(aquarium.includes('data-aquarium') && aquarium.includes('data-shark'));
 assert(aquarium.includes('Tudo para montar e cuidar do seu aquário.') && aquarium.includes('Acessórios e equipamentos'));
-assert(aquarium.indexOf('data-aquarium') < aquarium.indexOf('class="shell aquarium-shop"'));
+assert(aquarium.indexOf('data-aquarium') < aquarium.indexOf('class="shell aquarium-shop" id="aquarismo-na-loja"'));
 assert(contact.includes('Canais de atendimento'));
 assert(story.includes('Fox Paulistinha') && story.includes('retrato.webp'));
 assert(story.includes('O Spike faleceu.') && !story.includes('O Spike continua recebendo'));
