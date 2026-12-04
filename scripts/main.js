@@ -7,11 +7,14 @@ import {initWelcome} from './welcome.js';
 const mobileLayout = matchMedia('(max-width: 62rem)');
 const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const menu = document.querySelector('.menu-toggle');
+const menuLabel = menu.querySelector('.menu-toggle-label');
 const nav = document.querySelector('#site-nav');
 
 function setMenu(open) {
-  nav.hidden = mobileLayout.matches && !open;
-  menu.setAttribute('aria-expanded', String(mobileLayout.matches && open));
+  const expanded = mobileLayout.matches && open;
+  nav.hidden = mobileLayout.matches && !expanded;
+  menu.setAttribute('aria-expanded', String(expanded));
+  menuLabel.textContent = expanded ? 'Fechar' : 'Menu';
 }
 
 function resetMenu() {

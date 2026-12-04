@@ -36,7 +36,7 @@
   border: 0;
   overflow: clip;
   color: var(--paper);
-  background: radial-gradient(ellipse at 68% 57%, #1a697b, #0b4d61 47%, #073345 83%);
+  background: radial-gradient(ellipse at var(--welcome-glow, 68% 57%), #1a697b, #0b4d61 47%, #073345 83%);
 }
 .spike-welcome::backdrop { background: transparent; }
 html:has(.spike-welcome[open]) { overflow: hidden; }
@@ -134,21 +134,30 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
 }
 .spike-welcome-wave::after { inset: -.43rem auto auto .39rem; opacity: .65; }
 @media (max-width: 43rem) {
+  .spike-welcome { --welcome-glow: 50% 55%; }
   .spike-welcome-content {
     grid-template-columns: 1fr;
     justify-items: center;
     align-content: center;
     gap: 1.1rem;
-    padding-block: 5.15rem .75rem;
+    padding-block: 4.35rem 1.2rem;
     text-align: center;
   }
-  .spike-welcome-copy h2 { font-size: clamp(2.7rem, 11.5vw, 4.25rem); }
-  .spike-welcome-copy p { margin-top: .62rem; }
-  .spike-welcome-portrait { width: min(61vw, 15.2rem); }
+  .spike-welcome-copy h2 {
+    max-width: 13ch;
+    margin-inline: auto;
+    font-size: clamp(2.42rem, 11.5vw, 4.25rem);
+    text-wrap: balance;
+  }
+  .spike-welcome-copy em { white-space: nowrap; }
+  .spike-welcome-copy p { max-width: 34ch; margin: .62rem auto 0; text-wrap: balance; }
+  .spike-welcome-copy p span { display: block; }
+  .spike-welcome-portrait { width: min(61vw, 15.2rem, 34svh); }
   .spike-welcome-portrait img { max-height: 34svh; }
 }
-@media (max-height: 32rem) and (max-width: 43rem) {
+@media (max-height: 32rem) and (max-width: 43rem) and (orientation: landscape) {
   .spike-welcome-content { grid-template-columns: 1fr .75fr; padding-inline: .4rem; text-align: left; }
+  .spike-welcome-copy :is(h2, p) { margin-inline: 0; }
   .spike-welcome-portrait { width: auto; }
 }
 
@@ -161,7 +170,7 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
   transition: opacity .56s ease;
 }
 .opening-visual.is-active { z-index: 1; opacity: 1; }
-.opening-visual > img {
+.opening-visual > img, .opening-store picture, .opening-store picture img {
   display: block;
   position: absolute;
   inset: 0;
@@ -169,7 +178,7 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
   height: 100%;
   object-fit: cover;
 }
-.opening-store > img { object-position: center; }
+.opening-store picture img { object-position: center; }
 .opening-water::after {
   content: "";
   position: absolute;
@@ -939,8 +948,35 @@ html:has(body[data-page="aquarismo"]) { scroll-padding-top: var(--header-height)
     font-weight: 770;
     cursor: pointer;
   }
-  .menu-toggle span { width: 1.08rem; height: .7rem; border-block: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
-  .site-nav { grid-column: 1 / -1; flex-wrap: wrap; gap: 0 1.2rem; padding-bottom: .55rem; }
+  .menu-toggle-icon {
+    position: relative;
+    width: 1.08rem;
+    height: .83rem;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  }
+  .menu-toggle-icon::before, .menu-toggle-icon::after {
+    content: '';
+    position: absolute;
+    inset: .06rem 0 auto;
+    height: 2px;
+    background: currentColor;
+  }
+  .menu-toggle-icon::after { inset-block: auto .06rem; }
+  .menu-toggle[aria-expanded="true"] .menu-toggle-icon { background: none; }
+  .menu-toggle[aria-expanded="true"] .menu-toggle-icon::before { inset-block: calc(50% - 1px) auto; rotate: 45deg; }
+  .menu-toggle[aria-expanded="true"] .menu-toggle-icon::after { inset-block: calc(50% - 1px) auto; rotate: -45deg; }
+  .site-nav {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    max-height: calc(100dvh - var(--header-height) - .5rem);
+    padding-bottom: .55rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .site-nav a { justify-content: center; border-block-start: 1px solid var(--line); padding-inline: .55rem; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
 }
 
 @media (min-width: 46.01rem) {
@@ -967,11 +1003,29 @@ html:has(body[data-page="aquarismo"]) { scroll-padding-top: var(--header-height)
   }
   .opening-copy { width: min(100%, 30rem); }
   .opening-copy h1 { max-width: 12ch; font-size: clamp(2.78rem, 10.6vw, 4.9rem); }
-  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy { width: min(94%, 21.5rem); }
-  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 { font-size: clamp(1.68rem, 6.35vw, 2.48rem); }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy {
+    width: min(94%, 21.5rem);
+  }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 {
+    font-size: clamp(1.45rem, 7.5vw, 1.88rem);
+    text-wrap: balance;
+  }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 br { display: none; }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy p { text-wrap: balance; }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy .actions {
+    flex-wrap: nowrap;
+    gap: clamp(.5rem, 2.5vw, 1rem);
+  }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: clamp(.73rem, 3.45vw, .98rem);
+    white-space: nowrap;
+  }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy .button { padding-inline: .68rem; }
   .opening[data-active-slide="1"] .opening-copy h1 { font-size: clamp(2.05rem, 8.35vw, 3.9rem); }
   .opening-copy > p { margin-top: .7rem; }
-  .opening-store > img { object-position: 52% 33%; }
   .opening-water::after { background: linear-gradient(180deg, transparent 35%, #06344263 58%, #063442ed 100%); }
   .opening-offer > img { height: 66%; object-position: right 38%; }
   .opening-offer::after {
@@ -1013,6 +1067,15 @@ html:has(body[data-page="aquarismo"]) { scroll-padding-top: var(--header-height)
 
 @media (max-width: 33rem) {
   .footer-main { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 46rem) and (max-aspect-ratio: 2/3) {
+  .opening-store picture img {
+    --store-top-crop: clamp(2.5rem, 14vw, 4.5rem);
+    top: calc(-1 * var(--store-top-crop));
+    height: calc(100% + var(--store-top-crop));
+    object-fit: fill;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

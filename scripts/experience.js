@@ -5,7 +5,7 @@ const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 function animateTitle(element, {text, secondLine, letters = false} = {}) {
   const lines = text?.split('\n');
   if (lines?.length > 1) {
-    element.replaceChildren(...lines.flatMap((line, index) => index ? [document.createElement('br'), line] : [line]));
+    element.replaceChildren(...lines.flatMap((line, index) => index ? [document.createElement('br'), ' ' + line] : [line]));
   } else if (secondLine) {
     const line = document.createElement('span');
     line.className = 'opening-line';

@@ -40,7 +40,7 @@ const css = (await Promise.all(['site', 'experience'].map((name) => readFile(new
 for (const [, path] of css.matchAll(/url\('\/([^']+)'\)/g)) assets.add(path);
 await Promise.all([...assets].map((path) => access(new URL(path, dist))));
 
-assert(home.includes('O cuidado que<br>seu pet merece<br>está aqui.') && home.includes('id="duvidas"'));
+assert(home.includes('O cuidado que<br> o seu pet merece<br> está aqui.') && home.includes('id="duvidas"'));
 assert(home.includes('fachada-ilustrada.webp') && home.includes('cupom-ilustrado.webp'));
 assert(/<div class="offer-ticket">\s*<strong>10<span>%<\/span><\/strong>\s*<span class="offer-code">Primeira compra<\/span>/.test(home));
 assert(!/SPAIK-DEMO|Cupom de exemplo/i.test(home));

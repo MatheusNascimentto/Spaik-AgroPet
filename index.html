@@ -6,7 +6,7 @@
       <div class="spike-welcome-content">
         <div class="spike-welcome-copy">
           <h2 id="spike-welcome-title">Oi, eu sou <em>o Spaik!</em></h2>
-          <p>Sou o mascote da loja. Bem-vindo à Spaik AgroPet.</p>
+          <p>Sou o mascote da loja. <span>Bem-vindo à Spaik AgroPet.</span></p>
         </div>
         <div class="spike-welcome-portrait" aria-hidden="true">
           <img src="/assets/spike/spike-oi.webp" width="615" height="768" alt="" loading="lazy">
@@ -17,9 +17,12 @@
     <section class="opening" id="cupons" aria-labelledby="home-title" aria-roledescription="carrossel">
       <div class="opening-frame">
         <div class="opening-visual opening-store is-active" data-slide
-          data-title="O cuidado que&#10;seu pet merece&#10;está aqui." data-copy="Rações, petiscos e aquarismo em Capão Bonito."
+          data-title="O cuidado que&#10;o seu pet merece&#10;está aqui." data-copy="Rações, petiscos e aquarismo em Capão&nbsp;Bonito."
           data-link="#loja" data-action="Conhecer a loja" aria-hidden="true">
-          <img src="/assets/media/fachada-ilustrada.webp" alt="" width="1536" height="1024" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 46rem) and (orientation: portrait)" srcset="/assets/media/fachada-ilustrada-mobile.webp" type="image/webp">
+            <img src="/assets/media/fachada-ilustrada.webp" alt="" width="1536" height="1024" fetchpriority="high">
+          </picture>
         </div>
         <div class="opening-visual opening-offer" data-slide
           data-title="Uma oferta para o seu pet." data-copy="Consulte com a equipe as condições da primeira compra na Spaik."
@@ -45,8 +48,8 @@
       </div>
       <div class="shell opening-inner">
         <div class="opening-copy">
-          <h1 id="home-title">O cuidado que<br>seu pet merece<br>está aqui.</h1>
-          <p data-slide-copy>Rações, petiscos e aquarismo em Capão Bonito.</p>
+          <h1 id="home-title">O cuidado que<br> o seu pet merece<br> está aqui.</h1>
+          <p data-slide-copy>Rações, petiscos e aquarismo em Capão&nbsp;Bonito.</p>
           <div class="actions">
             <a class="button button-orange" href="#loja" data-slide-action>Conhecer a loja</a>
             <a class="text-link opening-whatsapp" href="{{whatsapp}}">Pedir no WhatsApp</a>

@@ -496,24 +496,6 @@ h2 { font-size: clamp(2.65rem, 5vw, 4.25rem); }
   :root { --header-height: 4.45rem; }
   .header-inner { grid-template-columns: 1fr auto; gap: .25rem; }
   .brand { width: 7.5rem; }
-  .menu-toggle:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    min-height: 2.75rem;
-    border: 0;
-    padding-inline: .35rem;
-    background: transparent;
-    font-weight: 770;
-    cursor: pointer;
-  }
-  .menu-toggle span {
-    width: 1.15rem;
-    height: .75rem;
-    border-block: 2px solid currentColor;
-    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
-  }
-  .site-nav { grid-column: 1 / -1; flex-wrap: wrap; gap: 0 1.2rem; padding-bottom: .55rem; }
 
   .hero-grid { min-height: auto; padding-top: clamp(14.4rem, 61vw, 20rem); padding-bottom: 5.65rem; }
   .hero-media { background: var(--paper); }
