@@ -1,0 +1,17 @@
+{
+  "name": "spaik-hero-motion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx --public-dir=../../assets",
+    "render": "npm run render:desktop && npm run render:mobile",
+    "render:desktop": "remotion render src/index.jsx HeroDesktop ../../assets/media/hero-desktop.mp4 --public-dir=../../assets --codec=h264 --muted --crf=23 --concurrency=2 --overwrite",
+    "render:mobile": "remotion render src/index.jsx HeroMobile ../../assets/media/hero-mobile.mp4 --public-dir=../../assets --codec=h264 --muted --crf=23 --concurrency=2 --overwrite"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.535",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.535"
+  }
+}

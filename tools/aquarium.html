@@ -1,0 +1,18 @@
+    <section class="aquarium" id="aquarismo" data-aquarium aria-labelledby="aquarium-title">
+      <div class="aquarium-backdrop"></div>
+      <canvas class="fish-canvas" aria-hidden="true"></canvas>
+      <div class="aquarium-shade"></div>
+      <div class="shell aquarium-inner">
+        <div class="aquarium-copy">
+          <{{heading}} id="aquarium-title">Mergulhe no<br>aquarismo.</{{heading}}>
+          <p>Peixes, alimentos e equipamentos para montar e cuidar do seu aquário.</p>
+          <p class="fish-hint" data-fish-hint>Toque na água para chamar os peixes.</p>
+          <div class="aquarium-actions" role="group" aria-label="Controles do aquário" data-fish-controls hidden>
+            <button class="fish-control fish-call" type="button" data-call-fish>Chamar peixes</button>
+            <button class="fish-control" type="button" data-shark aria-pressed="false">Soltar tubarão</button>
+            <button class="fish-control aquarium-full" type="button" data-full-aquarium aria-label="Tela cheia" title="Tela cheia"><span aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="aquarium-footer"><a class="button button-orange" href="{{aquariumLink}}">{{aquariumLabel}}</a></div>
+      </div>
+    </section>

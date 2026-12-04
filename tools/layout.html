@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1de">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  {{metadata}}
+  <link rel="icon" type="image/png" href="/assets/brand/icone.png">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/experience.css">
+  <script src="/scripts/vendor/gsap.min.js" defer></script>
+  <script src="/scripts/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/scripts/main.js"></script>
+</head>
+<body data-page="{{pageKey}}">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Spaik AgroPet, início">
+        <img src="/assets/brand/spaik-logo.png" alt="" width="1050" height="519">
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
+        <span aria-hidden="true"></span> Menu
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+        {{navigation}}
+        <a href="/#duvidas">Dúvidas</a>
+      </nav>
+      <a class="header-contact" href="/?cupons=1#cupons" data-show-coupon>Cupons</a>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    {{content}}
+  </main>
+  <footer class="site-footer" id="rodape">
+    <div class="footer-play" data-footer-play>
+      <div class="footer-yard" aria-hidden="true">
+        <span class="footer-dog-shadow footer-shadow-spike"></span>
+        <span class="footer-dog-shadow footer-shadow-friend"></span>
+        <span class="footer-ball-shadow"></span>
+        <div class="footer-dog footer-spike">
+          <img src="/assets/spike/spike-passando.webp" alt="" width="340" height="300" decoding="async">
+          <img src="/assets/spike/spike-passo-1.webp" alt="" width="340" height="300" decoding="async" hidden>
+          <img src="/assets/spike/spike-passo-2.webp" alt="" width="340" height="300" decoding="async" hidden>
+        </div>
+        <div class="footer-dog footer-friend">
+          <img src="/assets/spike/cachorrinho-caramelo.webp" alt="" width="330" height="215" decoding="async">
+          <img src="/assets/animais/caramelo-impulso.webp" alt="" width="330" height="215" decoding="async" hidden>
+          <img src="/assets/animais/caramelo-pouso.webp" alt="" width="330" height="215" decoding="async" hidden>
+        </div>
+        <span class="footer-ball"></span>
+      </div>
+      <button class="scene-replay footer-replay" type="button" data-yard-replay hidden>Rever brincadeira</button>
+    </div>
+    <div class="shell footer-main">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="/" aria-label="Spaik AgroPet, voltar ao início">
+          <img src="/assets/brand/spaik-logo.png" alt="" width="1050" height="519" loading="lazy">
+        </a>
+        <p>Pet shop, agro e aquarismo em Capão Bonito.</p>
+      </div>
+      <div class="footer-column">
+        <h2>Explore</h2>
+        <nav aria-label="Links do rodapé">
+          {{navigation}}
+          <a href="/#duvidas">Dúvidas frequentes</a>
+          <a href="/?cupons=1#cupons" data-show-coupon>Cupons</a>
+        </nav>
+      </div>
+      <div class="footer-column">
+        <h2>Atendimento</h2>
+        <a href="{{whatsapp}}">Chamar no WhatsApp</a>
+        <a href="{{telephone}}">{{phone}}</a>
+        <a href="mailto:{{email}}">{{email}}</a>
+        <a href="{{instagram}}">Instagram</a>
+        <a href="{{facebook}}">Facebook</a>
+        <a href="{{linktree}}">Linktree</a>
+      </div>
+      <div class="footer-column">
+        <h2>Visite a loja</h2>
+        <p>{{address}}</p>
+        <p>{{footerHours}}</p>
+        <a class="footer-route" href="{{map}}">Ver rota no Google Maps</a>
+      </div>
+    </div>
+    <div class="shell footer-base">
+      <p>© Spaik AgroPet</p>
+      <a class="footer-credit" href="https://nexelstudios.vercel.app/" target="_blank" rel="noopener noreferrer">Desenvolvido por <strong>Nexel Studio</strong></a>
+    </div>
+  </footer>
+</body>
+</html>

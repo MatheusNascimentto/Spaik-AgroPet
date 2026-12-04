@@ -1,0 +1,43 @@
+{
+  "name": "Spaik AgroPet",
+  "domain": "",
+  "phone": "(15) 99792-8310",
+  "whatsapp": "5515997928310",
+  "email": "spaikpetcb@gmail.com",
+  "address": {
+    "street": "Av. Plácido Batista da Silveira, 374",
+    "district": "Jardim Santa Rosa",
+    "city": "Capão Bonito",
+    "region": "SP",
+    "postalCode": "18305-475"
+  },
+  "hours": [
+    {"label": "Segunda a sexta", "text": "8h30 às 18h", "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "18:00"},
+    {"label": "Sábado", "text": "8h30 às 13h", "days": ["Saturday"], "opens": "08:30", "closes": "13:00"},
+    {"label": "Domingo", "text": "Fechado", "days": ["Sunday"]}
+  ],
+  "links": {
+    "map": "https://www.google.com/maps/dir/?api=1&destination=Spaik+Agro+Pet%2C+Av.+Pl%C3%A1cido+Batista+da+Silveira%2C+374%2C+Cap%C3%A3o+Bonito+-+SP",
+    "instagram": "https://www.instagram.com/spaikagropet/",
+    "facebook": "https://www.facebook.com/SPAIKPETSHOP/",
+    "linktree": "https://linktr.ee/spaikagropet"
+  },
+  "media": {
+    "illustrative": false,
+    "desktopVideo": "/assets/media/hero-desktop.mp4",
+    "mobileVideo": "/assets/media/hero-mobile.mp4",
+    "poster": "/assets/media/fachada-real.jpg",
+    "interior": "/assets/media/interior-real-hd.webp"
+  },
+  "featured": [
+    {"id": "racoes", "name": "Rações", "image": "/assets/media/racoes.webp", "description": "Para cães e gatos de todos os portes.", "message": "Quais rações para cães e gatos vocês têm disponíveis?"},
+    {"id": "aves", "name": "Aves", "image": "/assets/media/aves.webp", "description": "Alimentos e sementes para aves.", "message": "Quais alimentos para aves vocês têm disponíveis?"},
+    {"id": "aquarismo", "name": "Aquarismo", "image": "/assets/media/aquarismo.webp", "description": "Peixes, alimentos e itens para o aquário.", "message": "Queria conhecer os itens de aquarismo disponíveis."}
+  ],
+  "categories": [
+    {"name": "Petiscos", "message": "Quais petiscos vocês têm disponíveis?"},
+    {"name": "Higiene e cuidados", "message": "Quais produtos de higiene e cuidados vocês têm disponíveis?"},
+    {"name": "Acessórios", "message": "Quais acessórios para pets vocês têm disponíveis?"},
+    {"name": "Medicamentos veterinários", "message": "Gostaria de consultar a disponibilidade de um medicamento veterinário."}
+  ]
+}
