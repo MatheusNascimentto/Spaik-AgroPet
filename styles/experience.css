@@ -205,22 +205,23 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy {
-  width: min(100%, 27rem);
-  padding: clamp(1rem, 1.65vw, 1.55rem);
+  width: min(100%, 24rem);
+  padding: clamp(.88rem, 1.35vw, 1.25rem);
   border-left: .31rem solid var(--orange);
-  border-radius: .18rem 2.1rem .55rem .18rem;
+  border-radius: .18rem 1.75rem .55rem .18rem;
   background: #073b4b;
   box-shadow: 0 .9rem 2.3rem #06252d55;
 }
 .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 {
   max-width: none;
-  font-size: clamp(2.4rem, 3.3vw, 3rem);
+  font-size: clamp(2.15rem, 2.9vw, 2.67rem);
 }
 .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy > p {
-  margin-top: .55rem;
-  font-size: clamp(.92rem, 1.16vw, 1.04rem);
+  max-width: none;
+  margin-top: .5rem;
+  font-size: clamp(.9rem, 1.04vw, .98rem);
 }
-.opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy .actions { gap: .5rem .9rem; margin-top: .82rem; }
+.opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy .actions { gap: .45rem .78rem; margin-top: .72rem; }
 .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy .button { min-height: 2.6rem; padding: .5rem .85rem; }
 .opening[data-active-slide="1"] .opening-copy h1 { max-width: none; font-size: clamp(3.35rem, 5.45vw, 5.5rem); }
 .opening-line { white-space: nowrap; }
@@ -719,6 +720,7 @@ body.aquarium-open { overflow: hidden; }
 .faq-contact .button { min-height: 2.45rem; padding: .42rem .78rem; border-radius: 999px; font-size: .88rem; }
 
 .site-footer { background: #073543; color: var(--paper); }
+.site-footer :is(a, .footer-replay) { text-decoration: none; }
 .footer-play { position: relative; overflow: hidden; isolation: isolate; }
 .footer-play::before {
   content: '';
@@ -789,7 +791,7 @@ body.aquarium-open { overflow: hidden; }
 .footer-column h2 { font-size: 1rem; letter-spacing: -.015em; margin-bottom: .26rem; }
 .footer-links { columns: 2; column-gap: 1rem; }
 .footer-links a { display: block; width: fit-content; break-inside: avoid; margin-bottom: .18rem; }
-.footer-column a { text-underline-offset: .21em; overflow-wrap: anywhere; }
+.footer-column a { overflow-wrap: anywhere; }
 .footer-column a:hover { color: #ffc895; }
 .footer-column address { font-style: normal; }
 .footer-hours { margin-bottom: .15rem; }
@@ -806,7 +808,6 @@ body.aquarium-open { overflow: hidden; }
   border-radius: 999px;
   font-size: .74rem;
   font-weight: 740;
-  text-decoration: none;
 }
 .footer-socials a:hover { border-color: var(--orange); background: var(--orange); color: var(--ink); }
 .footer-socials svg { width: .95rem; height: .95rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
@@ -820,7 +821,6 @@ body.aquarium-open { overflow: hidden; }
   border-top: 1px solid #ffffff36;
   font-size: .76rem;
 }
-.footer-credit { text-underline-offset: .2em; }
 .footer-credit:hover { color: #ffc895; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -884,7 +884,8 @@ body.aquarium-open { overflow: hidden; }
   }
   .opening-copy { width: min(100%, 30rem); }
   .opening-copy h1 { max-width: 12ch; font-size: clamp(2.78rem, 10.6vw, 4.9rem); }
-  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 { font-size: clamp(1.8rem, 6.95vw, 2.82rem); }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy { width: min(94%, 21.5rem); }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 { font-size: clamp(1.68rem, 6.35vw, 2.48rem); }
   .opening[data-active-slide="1"] .opening-copy h1 { font-size: clamp(2.05rem, 8.35vw, 3.9rem); }
   .opening-copy > p { margin-top: .7rem; }
   .opening-store > img { object-position: 52% 33%; }
