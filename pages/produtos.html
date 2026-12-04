@@ -1,14 +1,15 @@
-    <section class="products">
+    <section class="products" aria-labelledby="catalog-title">
       <div class="shell">
         <div class="page-intro products-intro">
-          <h1>O que você<br>encontra aqui<span class="title-dot">.</span></h1>
-          <p>O básico do dia a dia, o petisco favorito e o que falta no aquário. Escolha uma categoria para conversar com a loja.</p>
+          <div>
+            <h1 id="catalog-title">O que seu pet precisa hoje?</h1>
+            <p>Escolha uma categoria e consulte a disponibilidade direto com a Spaik.</p>
+          </div>
+          <div class="catalog-crew" aria-hidden="true">
+            <img src="/assets/spike/spike-passando.webp" width="340" height="300" alt="">
+            <img src="/assets/animais/gato.webp" width="320" height="320" alt="">
+          </div>
         </div>
-        {{productIndex}}
-        <div class="featured" aria-label="Categorias em destaque">{{featured}}</div>
-        <section class="more-products" aria-labelledby="mais-categorias">
-          <h2 id="mais-categorias">Mais para o seu pet<span class="title-dot">.</span></h2>
-          <ul class="categories">{{categories}}</ul>
-        </section>
+        <div class="catalog" id="mais-categorias" data-catalog>{{catalog}}</div>
       </div>
     </section>

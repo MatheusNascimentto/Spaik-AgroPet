@@ -31,14 +31,13 @@
     "interior": "/assets/media/interior-real-hd.webp"
   },
   "featured": [
-    {"id": "racoes", "name": "Rações", "image": "/assets/media/racoes.webp", "description": "Para cães e gatos de todos os portes.", "message": "Quais rações para cães e gatos vocês têm disponíveis?"},
-    {"id": "aves", "name": "Aves", "image": "/assets/media/aves.webp", "description": "Alimentos e sementes para aves.", "message": "Quais alimentos para aves vocês têm disponíveis?"},
-    {"id": "aquarismo", "name": "Aquarismo", "image": "/assets/media/aquarismo.webp", "description": "Peixes, alimentos e itens para o aquário.", "message": "Queria conhecer os itens de aquarismo disponíveis."}
+    {"id": "racoes", "name": "Rações", "catalogName": "Rações e petiscos", "image": "/assets/media/racoes.webp", "summary": "Alimentação para cães e gatos", "description": "Informe a marca, o porte do seu pet ou a quantidade que procura.", "message": "Quais rações e petiscos para cães e gatos vocês têm disponíveis?"},
+    {"id": "aves", "name": "Aves", "image": "/assets/media/aves.webp", "summary": "Alimentos e sementes", "description": "Consulte as opções disponíveis para a sua ave.", "message": "Quais alimentos para aves vocês têm disponíveis?"},
+    {"id": "aquarismo", "name": "Aquarismo", "image": "/assets/media/aquarismo.webp", "summary": "Peixes, alimentos e equipamentos", "description": "Veja as opções para começar ou cuidar do seu aquário.", "message": "Queria conhecer os itens de aquarismo disponíveis."}
   ],
   "categories": [
-    {"name": "Petiscos", "message": "Quais petiscos vocês têm disponíveis?"},
-    {"name": "Higiene e cuidados", "message": "Quais produtos de higiene e cuidados vocês têm disponíveis?"},
-    {"name": "Acessórios", "message": "Quais acessórios para pets vocês têm disponíveis?"},
-    {"name": "Medicamentos veterinários", "message": "Gostaria de consultar a disponibilidade de um medicamento veterinário."}
+    {"id": "acessorios", "name": "Acessórios para pets", "priority": true, "image": "/assets/media/catalogo-acessorios.webp", "summary": "Coleiras, guias e brinquedos", "description": "Veja o que está disponível para passeio, descanso e brincadeiras.", "message": "Quais acessórios para pets vocês têm disponíveis?"},
+    {"id": "farmacia", "name": "Farmácia pet", "priority": true, "image": "/assets/media/catalogo-farmacia.webp", "summary": "Medicamentos veterinários", "description": "Informe o nome do medicamento à equipe e consulte a disponibilidade.", "message": "Gostaria de consultar a disponibilidade de um medicamento veterinário."},
+    {"id": "higiene", "name": "Higiene e cuidados", "image": "/assets/media/catalogo-higiene.webp", "summary": "Cuidados para o dia a dia", "description": "Consulte os produtos de higiene para o seu pet.", "message": "Quais produtos de higiene e cuidados vocês têm disponíveis?"}
   ]
 }

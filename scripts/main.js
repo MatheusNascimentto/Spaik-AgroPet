@@ -1,6 +1,6 @@
 import {initMotion} from './motion.js';
 import {initAquarium} from './aquarium.js';
-import {initCarousel, initFaq, initHomeStory, initSectionMotion} from './experience.js';
+import {initCarousel, initCatalog, initDeliveryEntrance, initFaq, initHomeStory, initSectionMotion} from './experience.js';
 import {initContactBird, initFooterPlay, initSpikeGuides} from './pet-scenes.js';
 import {initWelcome} from './welcome.js';
 
@@ -41,6 +41,8 @@ if (coverFish) initAquarium(coverFish.parentElement, systemMotion, {ambient: tru
 initWelcome(systemMotion);
 initCarousel();
 initHomeStory();
+initCatalog();
+initDeliveryEntrance();
 initFaq();
 initContactBird();
 initFooterPlay();

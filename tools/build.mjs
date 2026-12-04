@@ -15,6 +15,7 @@ const chat = (message) => 'https://wa.me/' + whatsapp + '?text=' +
 const canonical = domain ? new URL('/', domain) : null;
 const shareOrigin = canonical || (socialOrigin ? new URL('/', socialOrigin) : null);
 const shareImage = shareOrigin ? new URL('/assets/brand/spaik-compartilhar.jpg', shareOrigin) : null;
+const catalog = [...featured, ...categories].sort((a, b) => Number(Boolean(b.priority)) - Number(Boolean(a.priority)));
 
 if (canonical && canonical.protocol !== 'https:') {
   throw new Error('Configure o domínio com https:// no site.config.json.');
@@ -41,14 +42,13 @@ const schema = {
   sameAs: [links.instagram, links.facebook, links.linktree],
 };
 
-const mediaCredit = media.illustrative ? '<figcaption class="media-credit">Imagem ilustrativa</figcaption>' : '';
 const templateData = {
-  visitCredit: mediaCredit,
   phone: html(phone),
   telephone: 'tel:+' + html(whatsapp),
   email: html(email),
   whatsapp: html(chat('Gostaria de saber mais sobre os produtos de vocês.')),
   delivery: html(chat('Gostaria de consultar a entrega para o meu bairro.')),
+  aquariumContact: html(chat('Quero consultar os itens de aquarismo.')),
   interior: html(media.interior),
   interiorAlt: media.illustrative ? '' : 'Interior da Spaik AgroPet, com prateleiras de produtos para pets.',
   address: html(address.street) + '<br>' + html(address.district + ' · ' + address.city + ' – ' + address.region) +
@@ -59,16 +59,13 @@ const templateData = {
     '<a class="home-tile" href="' + (id === 'aquarismo' ? '/aquarismo/' : '/produtos/#' + html(id)) + '">' +
     '<span class="tile-photo"><img src="' + html(image) + '" alt="" width="508" height="508" loading="lazy"></span>' +
     '<span class="tile-label">' + html(name) + '</span></a>').join('\n'),
-  productIndex: '<nav class="product-index" aria-label="Ir para uma categoria">' +
-    featured.map(({id, name}) => '<a href="#' + html(id) + '">' + html(name) + '</a>').join('') +
-    '<a href="#mais-categorias">Mais categorias</a></nav>',
-  featured: featured.map(({id, name, image, description, message}) =>
-    '<article class="feature" id="' + html(id) + '">' +
-    '<div class="feature-photo" data-photo-motion><img src="' + html(image) + '" alt="" width="508" height="508" loading="lazy"></div>' +
-    '<div class="feature-copy"><h2>' + html(name) + '</h2><p>' + html(description) + '</p>' +
-    '<a class="button button-orange" href="' + html(chat(message)) + '">Consultar ' + html(name.toLocaleLowerCase('pt-BR')) + '</a></div></article>').join('\n'),
-  categories: categories.map(({name, message}) =>
-    '<li><a href="' + html(chat(message)) + '">' + html(name) + '</a></li>').join('\n'),
+  catalog: catalog.map(({id, name, catalogName = name, image, summary, description, message}, index) =>
+    '<details name="catalogo" id="' + html(id) + '"' + (index === 0 ? ' open' : '') + '>' +
+    '<summary><img class="catalog-thumbnail" src="' + html(image) + '" alt="" width="84" height="51" decoding="async">' +
+    '<span class="catalog-name">' + html(catalogName) + '</span><span class="catalog-summary">' + html(summary) + '</span>' +
+    '<span class="catalog-expand" aria-hidden="true"><span>+</span></span></summary>' +
+    '<div class="catalog-content"><p>' + html(description) + '</p><a class="text-link" href="' + html(chat(message)) + '">Consultar ' +
+    html(catalogName.toLocaleLowerCase('pt-BR')) + '</a></div></details>').join('\n'),
 };
 
 for (const [key, href] of Object.entries(links)) templateData[key] = html(href);
@@ -112,7 +109,6 @@ async function writeRoute(route) {
     faq: fill(faqTemplate, templateData),
     guideStore: fill(guideTemplate, {trigger: 'scroll', from: 'left', stop: '.26', greeting: 'Vem ver a Spaik por dentro!'}),
     guideProducts: fill(guideTemplate, {trigger: 'scroll', from: 'right', stop: '.74', greeting: 'Olha o que você encontra aqui!'}),
-    guideVisit: fill(guideTemplate, {trigger: 'visible', from: 'left', stop: '.36', greeting: 'Oi! Vem que eu te mostro a loja.'}),
   });
   const page = fill(layout, {...templateData, content, navigation, metadata, pageKey: route.key,
     title: html(route.title), description: html(route.description)});
