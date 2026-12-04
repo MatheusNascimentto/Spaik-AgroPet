@@ -202,21 +202,14 @@ export async function initDeliveryEntrance() {
   await scooter.decode().catch(() => {});
 
   let animation;
-  function play(soft) {
+  function play() {
     scooter.classList.remove('is-waiting');
     animation?.cancel();
-    if (soft) {
-      animation = scooter.animate([
-        {clipPath: 'inset(0 0 0 100%)', opacity: .35},
-        {clipPath: 'inset(0)', opacity: 1},
-      ], {duration: 470, easing: 'ease-out'});
-    } else {
-      animation = scooter.animate([
-        {transform: 'translateX(100vw) rotate(5deg)'},
-        {transform: 'translateX(-2.5%) rotate(-1deg)', offset: .86},
-        {transform: 'translateX(0) rotate(0)'},
-      ], {duration: 1980, easing: 'cubic-bezier(.3,.64,.31,1)'});
-    }
+    animation = scooter.animate([
+      {transform: 'translateX(100vw) rotate(5deg)'},
+      {transform: 'translateX(-2.5%) rotate(-1deg)', offset: .86},
+      {transform: 'translateX(0) rotate(0)'},
+    ], {delay: 160, duration: 1980, easing: 'cubic-bezier(.3,.64,.31,1)', fill: 'backwards'});
   }
 
   let inView = false;
@@ -224,7 +217,7 @@ export async function initDeliveryEntrance() {
     if (!inView || document.hidden) return;
     observer.disconnect();
     document.removeEventListener('visibilitychange', start);
-    play(motionQuery.matches);
+    play();
     replay.hidden = false;
   }
   const observer = new IntersectionObserver(([entry]) => {
@@ -233,7 +226,7 @@ export async function initDeliveryEntrance() {
   }, {threshold: .3});
   observer.observe(scooter);
   document.addEventListener('visibilitychange', start);
-  replay.addEventListener('click', () => play(false));
+  replay.addEventListener('click', play);
 }
 
 export function initFaq() {
