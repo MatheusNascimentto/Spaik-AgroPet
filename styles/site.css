@@ -521,6 +521,12 @@ h2 { font-size: clamp(2.65rem, 5vw, 4.25rem); }
   .catalog-crew { justify-self: center; width: min(80%, 16rem); }
   .story-grid, .visit-grid, .delivery-inner { grid-template-columns: 1fr; gap: 1.8rem; }
   .portrait { rotate: -2deg; }
+  .delivery-copy { container-type: inline-size; }
+  .delivery-copy h1 {
+    max-width: none;
+    font-size: min(10.65cqi, 3.6rem);
+    white-space: nowrap;
+  }
   .delivery-scooter { order: -1; min-height: clamp(16rem, 60vw, 30rem); }
   .delivery-steps { grid-template-columns: 1fr; gap: .6rem; }
   .visit-photo img { aspect-ratio: 1.4; }

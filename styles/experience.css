@@ -711,19 +711,36 @@ html:has(body[data-page="aquarismo"]) { scroll-padding-top: var(--header-height)
   transform-origin: bottom left;
 }
 .faq-cat-stage.is-waiting :is(.faq-cat-actor,.faq-cat-note) { opacity: 0; }
-.faq-filters { display: flex; flex-wrap: wrap; gap: .42rem; margin-bottom: .85rem; }
+.faq-filters {
+  display: flex;
+  gap: clamp(.2rem, 1vw, .42rem);
+  margin-bottom: .85rem;
+  overflow-x: auto;
+  container-type: inline-size;
+}
 .faq-filters button {
+  flex: none;
   min-height: 2.5rem;
   padding: .34rem .69rem;
   border: 1px solid #16597090;
   border-radius: 999px;
-  text-align: left;
+  text-align: center;
+  white-space: nowrap;
   background: transparent;
   color: #073c4e;
   font-weight: 800;
   cursor: pointer;
 }
 .faq-filters button:is(:hover, [aria-pressed="true"]) { background: var(--orange); border-color: var(--orange); }
+.faq-filters button:focus-visible { outline-offset: -3px; }
+@container (max-width: 27rem) {
+  .faq-filters button {
+    flex: 1 0 auto;
+    min-height: 2.75rem;
+    padding-inline: clamp(.22rem, 1.35cqw, .61rem);
+    font-size: clamp(.7rem, 3.9cqw, .94rem);
+  }
+}
 .faq-questions details { border-top: 1px solid #216681a5; }
 .faq-questions { border-bottom: 1px solid #216681a5; align-self: start; }
 .faq-questions summary {
