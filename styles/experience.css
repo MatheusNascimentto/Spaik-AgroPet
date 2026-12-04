@@ -855,17 +855,12 @@ html:has(body[data-page="aquarismo"]) { scroll-padding-top: var(--header-height)
   .footer-contact svg { width: .85rem; }
   .footer-contact-phone span { font-size: clamp(.65rem, calc(5.5cqw - .1rem), .74rem); }
 }
-.footer-contact .footer-contact-primary {
-  background: #ff933b;
-  border-color: #ff933b;
-  color: var(--ink);
-}
 .footer-contact a:hover {
   background: #ffac60;
   border-color: #ffac60;
   color: var(--ink);
 }
-.footer-contact-primary svg, .footer-contact a:hover svg { stroke: currentColor; }
+.footer-contact a:hover svg { stroke: currentColor; }
 .footer-contact a:focus-visible { outline-offset: 2px; }
 .footer-socials { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .7rem; }
 .footer-socials a {
