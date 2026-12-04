@@ -42,23 +42,13 @@ const schema = {
 };
 
 const mediaCredit = media.illustrative ? '<figcaption class="media-credit">Imagem ilustrativa</figcaption>' : '';
-const mascot = '<div class="mascot-trail" data-mascot aria-hidden="true"><div class="mascot-track">' +
-  '<div class="pawprints">' + '<i></i>'.repeat(9) + '</div>' +
-  '<div class="mascot-dog">' +
-  ['passando', 'passo-1', 'passo-2', 'sentado'].map((pose, index) =>
-    '<img data-pose="' + index + '" src="/assets/spike/spike-' + pose + '.webp" alt="" width="340" height="300"' +
-    (index ? ' hidden' : '') + '>').join('') +
-  '</div></div></div>';
-
 const templateData = {
-  mascot,
   visitCredit: mediaCredit,
   phone: html(phone),
   telephone: 'tel:+' + html(whatsapp),
   email: html(email),
   whatsapp: html(chat('Gostaria de saber mais sobre os produtos de vocês.')),
   delivery: html(chat('Gostaria de consultar a entrega para o meu bairro.')),
-  poster: html(media.poster),
   interior: html(media.interior),
   interiorAlt: media.illustrative ? '' : 'Interior da Spaik AgroPet, com prateleiras de produtos para pets.',
   address: html(address.street) + '<br>' + html(address.district + ' · ' + address.city + ' – ' + address.region) +

@@ -3,7 +3,10 @@ import {initFaqCat} from './pet-scenes.js';
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 
 function animateTitle(element, {text, secondLine, letters = false} = {}) {
-  if (secondLine) {
+  const lines = text?.split('\n');
+  if (lines?.length > 1) {
+    element.replaceChildren(...lines.flatMap((line, index) => index ? [document.createElement('br'), line] : [line]));
+  } else if (secondLine) {
     const line = document.createElement('span');
     line.className = 'opening-line';
     line.textContent = secondLine;
@@ -92,7 +95,7 @@ export function initCarousel() {
       copy.textContent = slide.copy;
       action.href = slide.link;
       action.textContent = slide.action;
-      if (announce) announcement.textContent = slide.title;
+      if (announce) announcement.textContent = slide.title.replaceAll('\n', ' ');
     }
     schedule();
   }
@@ -154,6 +157,28 @@ export function initSectionMotion() {
   }, {rootMargin: '0px 0px -' + Math.round(innerHeight * .16) + 'px 0px', threshold: .27});
   document.querySelectorAll('main h1:not(#home-title), main h2:not(#offer-dialog-title)')
     .forEach((heading) => headingObserver.observe(heading));
+}
+
+export function initHomeStory() {
+  const story = document.querySelector('[data-home-story]');
+  if (!story) return;
+  const options = story.querySelector('[data-story-views]');
+  const buttons = [...options.querySelectorAll('[data-story-view]')];
+  const photos = [...story.querySelectorAll('[data-story-photo]')];
+  const caption = story.querySelector('[data-story-caption]');
+
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const selected = photos.find((photo) => photo.dataset.storyPhoto === button.dataset.storyView);
+    buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    photos.forEach((photo) => { photo.hidden = photo !== selected; });
+    caption.textContent = selected.dataset.caption;
+    if (!motionQuery.matches) {
+      selected.getAnimations().forEach((animation) => animation.cancel());
+      selected.animate([{opacity:.42, transform:'scale(1.025)'}, {opacity:1, transform:'scale(1)'}], {duration:360, easing:'ease-out'});
+    }
+  }));
+  options.hidden = false;
 }
 
 export function initFaq() {

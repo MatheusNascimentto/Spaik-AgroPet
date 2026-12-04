@@ -40,8 +40,10 @@ const css = (await Promise.all(['site', 'experience'].map((name) => readFile(new
 for (const [, path] of css.matchAll(/url\('\/([^']+)'\)/g)) assets.add(path);
 await Promise.all([...assets].map((path) => access(new URL(path, dist))));
 
-assert(home.includes('Aqui, seu pet é de casa.') && home.includes('id="duvidas"'));
+assert(home.includes('O cuidado que<br>seu pet merece<br>está aqui.') && home.includes('id="duvidas"'));
+assert(home.includes('fachada-ilustrada.webp') && home.includes('cupom-ilustrado.webp'));
 assert(home.includes('id="spike-welcome-title">Oi, eu sou <em>o Spaik!</em>'));
+assert(home.includes('Ele deu nome à Spaik.') && home.includes('data-story-view="mascote"'));
 assert(!home.match(/<meta property="og:(?:title|description)"[^>]*Capão Bonito/));
 const shareOrigin = config.domain || config.socialOrigin;
 if (shareOrigin) {
@@ -58,6 +60,8 @@ assert.equal((home.match(/\sdata-slide\b(?=\s)/g) || []).length, 3);
 assert(aquarium.includes('data-aquarium') && aquarium.includes('data-shark'));
 assert(contact.includes('Canais de atendimento'));
 assert(story.includes('Fox Paulistinha') && story.includes('retrato.webp'));
+assert(story.includes('O Spike faleceu.') && !story.includes('O Spike continua recebendo'));
+assert([...pages.values()].every((page) => page.includes('class="footer-links"') && page.includes('class="footer-socials"')));
 assert(visit.includes('google.com/maps/dir/'));
 assert(delivery.includes('Consultar entrega'));
 const productContent = products.match(/<main\b[\s\S]*?<\/main>/)[0];
