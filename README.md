@@ -33,7 +33,7 @@ npm run check
 | assets/media/ | Imagens e vídeos da abertura, além das fotos ilustrativas por categoria |
 | motion/remotion/ | Fonte editável do vídeo de abertura |
 
-A foto da homenagem é do Spike. As fotos da fachada e do interior são do perfil da loja no Google. A imagem do slide de aquarismo e o ambiente do aquário interativo são ilustrativos. A logo foi restaurada a partir da imagem fornecida, com o laranja aplicado às áreas originalmente amarelas. O cupom SPAIK-DEMO é demonstrativo. Confirme as respostas de exemplo com a equipe antes de publicar.
+A foto da homenagem é do Spike. As fotos da fachada e do interior são do perfil da loja no Google. A imagem do slide de aquarismo e o ambiente do aquário interativo são ilustrativos. A logo foi restaurada a partir da imagem fornecida, com o laranja aplicado às áreas originalmente amarelas. As condições do cupom Primeira compra são consultadas pelo WhatsApp da loja.
 
 ## Vídeo da abertura
 

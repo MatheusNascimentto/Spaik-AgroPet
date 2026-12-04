@@ -42,7 +42,8 @@ await Promise.all([...assets].map((path) => access(new URL(path, dist))));
 
 assert(home.includes('O cuidado que<br>seu pet merece<br>está aqui.') && home.includes('id="duvidas"'));
 assert(home.includes('fachada-ilustrada.webp') && home.includes('cupom-ilustrado.webp'));
-assert(home.includes('Primeira<br>compra') && !/SPAIK-DEMO|Cupom de exemplo/i.test(home));
+assert(/<div class="offer-ticket">\s*<strong>10<span>%<\/span><\/strong>\s*<span class="offer-code">Primeira compra<\/span>/.test(home));
+assert(!/SPAIK-DEMO|Cupom de exemplo/i.test(home));
 assert([...pages.values()].every((page) => !page.match(/<header class="site-header"[\s\S]*?Cupons[\s\S]*?<\/header>/)));
 assert(home.includes('id="spike-welcome-title">Oi, eu sou <em>o Spaik!</em>'));
 assert(home.includes('Ele deu nome à Spaik.') && home.includes('data-story-view="mascote"'));

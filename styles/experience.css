@@ -285,7 +285,7 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
   right: 13.4%;
   top: 70%;
   width: clamp(17rem, 23.4%, 25rem);
-  padding: 1.26rem clamp(.75rem, 2vw, 1.6rem) 1.4rem;
+  padding: 1.12rem 1.75rem 1.25rem;
   display: grid;
   justify-items: center;
   color: var(--ink);
@@ -295,7 +295,10 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
   mask: radial-gradient(circle at 0 50%, transparent var(--perforation), #000 calc(var(--perforation) + 1px)) left / 51% 2.1rem repeat-y,
     radial-gradient(circle at 100% 50%, transparent var(--perforation), #000 calc(var(--perforation) + 1px)) right / 51% 2.1rem repeat-y;
 }
-.offer-ticket strong { color: #102933; font: 800 clamp(2.55rem, 4.35vw, 4rem)/.92 var(--display); letter-spacing: -.055em; }
+.offer-ticket strong { width: 100%; border-bottom: 2px dashed #fff2e0bb; padding-bottom: .55rem; color: var(--paper); font: 800 clamp(5.7rem, 9.9vw, 9rem)/.9 var(--display); letter-spacing: -.08em; }
+.offer-ticket strong span { font-size: .61em; }
+.offer-code { display: block; margin: .68rem 0 .35rem; padding: .17em .52em; border-radius: .32rem; background: var(--paper); font: 800 clamp(1.25rem, 2.1vw, 1.85rem)/1.2 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.offer-ticket small { color: #44200e; font-weight: 720; font-size: clamp(.73rem, 1.3vw, 1rem); }
 .offer-dialog {
   width: min(30rem, calc(100% - 2.5rem));
   padding: 2.1rem;
@@ -500,6 +503,7 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
 
 .aquarium {
   --aquarium-seam-height: clamp(4rem, 9vw, 7.5rem);
+  --aquarium-exit-depth: clamp(8rem, 13vw, 11.5rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -525,7 +529,14 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
   pointer-events: none;
 }
 .aquarium-seam-top { top: 0; background: linear-gradient(var(--petrol), transparent); }
-.aquarium-seam-bottom { bottom: 0; background: linear-gradient(transparent, var(--cream)); }
+.aquarium-seam-bottom {
+  --aquarium-seam-height: var(--aquarium-exit-depth);
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 78% 96% at 8% 118%, #f7e2c6a8, transparent 77%),
+    radial-gradient(ellipse 68% 91% at 100% 113%, #f7e2c675, transparent 79%),
+    linear-gradient(to bottom, #1b576300, #1d5a6312 21%, #3a73764a 39%, #76978899 58%, #b9bb9fde 76%, #e8d5b6f5 91%, var(--cream));
+}
 .aquarium-seam i {
   position: absolute;
   left: var(--bubble-x);
@@ -545,7 +556,11 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
 .aquarium-seam i:nth-child(4) { --bubble-x: 72%; --bubble-size: 1.02rem; --bubble-time: 5.7s; --bubble-delay: -4s; }
 .aquarium-seam i:nth-child(5) { --bubble-x: 85%; --bubble-size: .75rem; --bubble-time: 4.8s; --bubble-delay: -2.7s; }
 .aquarium-seam i:nth-child(6) { --bubble-x: 93%; --bubble-size: 1.17rem; --bubble-time: 5.4s; --bubble-delay: -.9s; }
-.aquarium-seam-bottom i { left: calc(var(--bubble-x) - 12%); animation-delay: calc(var(--bubble-delay) - 1.2s); }
+.aquarium-seam-bottom i {
+  left: calc(var(--bubble-x) - 12%);
+  animation-delay: calc(var(--bubble-delay) - 1.2s);
+  filter: opacity(.7);
+}
 @keyframes aquarium-seam-rise {
   0% { transform: translate3d(0, .45rem, 0) scale(.72); opacity: 0; }
   20%, 65% { opacity: .72; }
@@ -567,7 +582,7 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
   pointer-events: none;
 }
 [data-page="inicio"] .aquarium:not(.aquarium-expanded) .aquarium-inner {
-  padding-bottom: calc(var(--aquarium-seam-height) + clamp(1.85rem, 3.3vw, 3rem));
+  padding-bottom: calc(var(--aquarium-exit-depth) + clamp(.8rem, 1.4vw, 1.2rem));
 }
 .aquarium-copy :is(h1,h2) { max-width: 11ch; font-size: clamp(3.15rem, 7.5vw, 7.2rem); }
 .aquarium-copy p { margin-top: .9rem; max-width: 35ch; font-size: clamp(1rem, 1.8vw, 1.2rem); }
@@ -968,7 +983,8 @@ html:has(body[data-page="aquarismo"]) { scroll-padding-top: var(--header-height)
   }
   .opening-arrow { width: 2.55rem; height: 2.55rem; }
   .offer-ticket { --perforation: 6px; width: min(48%, 15rem); right: 11%; top: 45%; padding: .62rem .78rem .88rem; }
-  .offer-ticket strong { font-size: clamp(1.55rem, 6.35vw, 3.25rem); }
+  .offer-ticket strong { font-size: clamp(3.35rem, 13.1vw, 5.4rem); padding-bottom: .26rem; }
+  .offer-code { margin-block: .47rem .2rem; font-size: clamp(.83rem, 3.75vw, 1.45rem); }
   .home-story .story-copy { grid-row: 1; }
   .visit-cover-photo { object-position: 60% center; }
   .visit-cover::after { background: linear-gradient(0deg, var(--visit-sky), transparent 40%), linear-gradient(90deg, #062b36f5, #062b3675); }
