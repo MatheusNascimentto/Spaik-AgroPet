@@ -66,7 +66,10 @@ assert(aquarium.includes('Tudo para montar e cuidar do seu aquário.') && aquari
 assert(aquarium.indexOf('data-aquarium') < aquarium.indexOf('class="shell aquarium-shop" id="aquarismo-na-loja"'));
 assert(contact.includes('Canais de atendimento'));
 assert(story.includes('Fox Paulistinha') && story.includes('retrato.webp'));
-assert(story.includes('O Spike faleceu.') && !story.includes('O Spike continua recebendo'));
+const storyCopy = story.match(/<div class="story-copy">([\s\S]*?)<\/div>/)[1];
+assert(storyCopy.includes('<h1>A história do Spaik</h1>') && storyCopy.includes('<p>O Spaik foi o Fox Paulistinha'));
+assert.equal((storyCopy.match(/<p>/g) || []).length, 1);
+assert(home.includes('href="/o-spike/">O Spaik</a>'));
 assert([...pages.values()].every((page) => page.includes('class="footer-links"') && page.includes('class="footer-socials"')));
 assert(visit.includes('google.com/maps/dir/'));
 assert(visit.includes('class="visit-cover"') && !visit.includes('data-spike-guide'));
