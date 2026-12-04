@@ -205,22 +205,23 @@ html:has(.spike-welcome[open]) { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy {
-  width: min(100%, 33rem);
-  padding: clamp(1.3rem, 2.5vw, 2.35rem);
+  width: min(100%, 27rem);
+  padding: clamp(1rem, 1.65vw, 1.55rem);
   border-left: .31rem solid var(--orange);
-  border-radius: .18rem 2.7rem .65rem .18rem;
+  border-radius: .18rem 2.1rem .55rem .18rem;
   background: #073b4b;
   box-shadow: 0 .9rem 2.3rem #06252d55;
 }
 .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 {
   max-width: none;
-  font-size: clamp(2.75rem, 3.95vw, 3.55rem);
+  font-size: clamp(2.4rem, 3.3vw, 3rem);
 }
 .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy > p {
-  max-width: 38ch;
-  margin-top: .7rem;
-  font-size: clamp(.95rem, 1.33vw, 1.15rem);
+  margin-top: .55rem;
+  font-size: clamp(.92rem, 1.16vw, 1.04rem);
 }
+.opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy .actions { gap: .5rem .9rem; margin-top: .82rem; }
+.opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy .button { min-height: 2.6rem; padding: .5rem .85rem; }
 .opening[data-active-slide="1"] .opening-copy h1 { max-width: none; font-size: clamp(3.35rem, 5.45vw, 5.5rem); }
 .opening-line { white-space: nowrap; }
 .opening-copy > p { margin-top: .98rem; max-width: 32ch; font-size: clamp(1.05rem, 1.6vw, 1.28rem); font-weight: 630; }
@@ -612,18 +613,27 @@ body.aquarium-open { overflow: hidden; }
     url('/assets/media/aquario-interativo.webp') center 38% / cover no-repeat;
   color: var(--paper);
 }
-[data-page="aquarismo"] .aquarium:not(.aquarium-expanded) { min-height: max(34rem, 64svh); background: transparent; }
+[data-page="aquarismo"] .aquarium:not(.aquarium-expanded) { min-height: 0; background: transparent; }
+[data-page="aquarismo"] .aquarium:not(.aquarium-expanded) .aquarium-inner { min-height: max(34rem, 70svh); }
 [data-page="aquarismo"] .aquarium:not(.aquarium-expanded) .aquarium-backdrop { background: none; }
 [data-page="aquarismo"] .aquarium:not(.aquarium-expanded) .aquarium-shade {
-  background: linear-gradient(90deg, #042730a0, transparent 54%);
-  mask-image: linear-gradient(#000 65%, transparent);
+  background: linear-gradient(180deg, transparent 42%, #05232f66 69%, #05232f96),
+    linear-gradient(90deg, #042730a0, transparent 54%);
 }
+[data-page="aquarismo"] .aquarium-expanded .aquarium-footer,
+.aquarium-expanded .aquarium-shop { display: none; }
 .aquarium-shop {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
   gap: clamp(1.4rem, 7vw, 6rem);
-  padding-block: 1rem clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(4.5rem, 9svh, 7rem) clamp(3rem, 6vw, 5rem);
+  pointer-events: none;
+  text-shadow: 0 .12em .24em #051d25;
 }
+.aquarium-shop a { pointer-events: auto; text-shadow: none; }
+.aquarium-shop .text-link { text-shadow: 0 .12em .24em #051d25; }
 .aquarium-shop h2 { max-width: 14ch; font-size: clamp(2.1rem, 5vw, 4.6rem); }
 .aquarium-shop p { max-width: 44ch; margin-top: .8rem; color: #d6e8e4; }
 .aquarium-shop dl { max-width: 43rem; padding-block: .7rem; }
@@ -710,7 +720,7 @@ body.aquarium-open { overflow: hidden; }
 
 .site-footer { background: #073543; color: var(--paper); }
 .footer-play { position: relative; overflow: hidden; isolation: isolate; }
-:is([data-page="inicio"], [data-page="contato"], [data-page="entrega"], [data-page="visite-a-loja"], [data-page="aquarismo"]) .footer-play::before {
+.footer-play::before {
   content: '';
   position: absolute;
   z-index: 1;
@@ -720,6 +730,8 @@ body.aquarium-open { overflow: hidden; }
   background: linear-gradient(180deg, var(--footer-transition-start, #fff2df) 0%, #e8eeeb 17%, #a9d0d0 42%, #5e9da5b8 68%, transparent 100%);
 }
 :is([data-page="contato"], [data-page="entrega"]) .footer-play { --footer-transition-start: var(--paper); }
+[data-page="produtos"] .footer-play { --footer-transition-start: var(--catalog-background); }
+[data-page="o-spike"] .footer-play { --footer-transition-start: var(--cream); }
 [data-page="visite-a-loja"] .footer-play::before { background: linear-gradient(var(--visit-sky), transparent); }
 [data-page="aquarismo"] .footer-play::before { background: linear-gradient(#073543, transparent); }
 .footer-yard {
@@ -872,7 +884,7 @@ body.aquarium-open { overflow: hidden; }
   }
   .opening-copy { width: min(100%, 30rem); }
   .opening-copy h1 { max-width: 12ch; font-size: clamp(2.78rem, 10.6vw, 4.9rem); }
-  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 { font-size: clamp(1.98rem, 7.5vw, 3.35rem); }
+  .opening:is(:not([data-active-slide]), [data-active-slide="0"]) .opening-copy h1 { font-size: clamp(1.8rem, 6.95vw, 2.82rem); }
   .opening[data-active-slide="1"] .opening-copy h1 { font-size: clamp(2.05rem, 8.35vw, 3.9rem); }
   .opening-copy > p { margin-top: .7rem; }
   .opening-store > img { object-position: 52% 33%; }

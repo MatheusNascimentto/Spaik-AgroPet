@@ -98,14 +98,17 @@ async function writeRoute(route) {
   const aquariumPage = route.key === 'aquarismo';
   const aquariumSeams = route.key === 'inicio' ? ['top', 'bottom'].map((edge) =>
     '<div class="aquarium-seam aquarium-seam-' + edge + '" aria-hidden="true">' + '<i></i>'.repeat(6) + '</div>').join('\n      ') : '';
-  const content = fill(await get(route.source), {
+  const source = await get(route.source);
+  const aquarium = fill(aquariumTemplate, {
+    heading: aquariumPage ? 'h1' : 'h2',
+    aquariumSeams,
+    aquariumDetails: aquariumPage ? fill(source, templateData) : '',
+    aquariumLink: aquariumPage ? '#aquarismo-na-loja' : '/aquarismo/#aquarismo-na-loja',
+    aquariumLabel: aquariumPage ? 'Veja o aquarismo da loja' : 'Conheça nosso aquarismo',
+  });
+  const content = aquariumPage ? aquarium : fill(source, {
     ...templateData,
-    aquarium: fill(aquariumTemplate, {
-      heading: aquariumPage ? 'h1' : 'h2',
-      aquariumSeams,
-      aquariumLink: aquariumPage ? '#aquarismo-na-loja' : '/aquarismo/#aquarismo-na-loja',
-      aquariumLabel: aquariumPage ? 'Veja o aquarismo da loja' : 'Conheça nosso aquarismo',
-    }),
+    aquarium,
     faq: fill(faqTemplate, templateData),
     guideStore: fill(guideTemplate, {trigger: 'scroll', from: 'left', stop: '.26', greeting: 'Vem ver a Spaik por dentro!'}),
     guideProducts: fill(guideTemplate, {trigger: 'scroll', from: 'right', stop: '.74', greeting: 'Olha o que você encontra aqui!'}),

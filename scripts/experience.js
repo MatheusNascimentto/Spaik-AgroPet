@@ -196,17 +196,44 @@ export function initCatalog() {
 
 export async function initDeliveryEntrance() {
   const scooter = document.querySelector('[data-delivery-scooter]');
-  if (!scooter || motionQuery.matches) return;
+  if (!scooter) return;
+  const replay = document.querySelector('[data-delivery-replay]');
   scooter.classList.add('is-waiting');
   await scooter.decode().catch(() => {});
-  scooter.classList.remove('is-waiting');
-  if (motionQuery.matches) return;
 
-  scooter.animate([
-    {transform: 'translate3d(100vw, 0, 0) rotate(5deg)'},
-    {transform: 'translate3d(-2.5%, 0, 0) rotate(-1deg)', offset: .82},
-    {transform: 'translate3d(0, 0, 0) rotate(0)'},
-  ], {duration: 1650, easing: 'cubic-bezier(.21,.7,.24,1)'});
+  let animation;
+  function play(soft) {
+    scooter.classList.remove('is-waiting');
+    animation?.cancel();
+    if (soft) {
+      animation = scooter.animate([
+        {clipPath: 'inset(0 0 0 100%)', opacity: .35},
+        {clipPath: 'inset(0)', opacity: 1},
+      ], {duration: 470, easing: 'ease-out'});
+    } else {
+      animation = scooter.animate([
+        {transform: 'translateX(100vw) rotate(5deg)'},
+        {transform: 'translateX(-2.5%) rotate(-1deg)', offset: .86},
+        {transform: 'translateX(0) rotate(0)'},
+      ], {duration: 1980, easing: 'cubic-bezier(.3,.64,.31,1)'});
+    }
+  }
+
+  let inView = false;
+  function start() {
+    if (!inView || document.hidden) return;
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', start);
+    play(motionQuery.matches);
+    replay.hidden = false;
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .3;
+    start();
+  }, {threshold: .3});
+  observer.observe(scooter);
+  document.addEventListener('visibilitychange', start);
+  replay.addEventListener('click', () => play(false));
 }
 
 export function initFaq() {

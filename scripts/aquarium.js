@@ -5,6 +5,7 @@ export function initAquarium(aquarium, reduction, {ambient = false} = {}) {
   const sharkButton = aquarium.querySelector('[data-shark]');
   const hint = aquarium.querySelector('[data-fish-hint]');
   const fullscreen = aquarium.querySelector('[data-full-aquarium]');
+  const deep = aquarium.querySelector('.aquarium-shop') !== null;
   if (!context) return;
   if (!ambient) aquarium.querySelector('[data-fish-controls]').hidden = false;
 
@@ -201,11 +202,13 @@ export function initAquarium(aquarium, reduction, {ambient = false} = {}) {
   function advance(animal, school, seconds) {
     const drift = Math.cos(time * .7 + animal.phase);
     let vx = (Math.sign(animal.vx) || 1) * (.043 + .019 * drift);
-    let vy = Math.sin(time * 1.27 + animal.phase) * .026;
+    let vy = deep
+      ? Math.sin(time * .62 + animal.phase) * .082
+      : Math.sin(time * 1.27 + animal.phase) * .026;
     if (animal.x < .08) vx = Math.abs(vx);
     if (animal.x > .92) vx = -Math.abs(vx);
     if (animal.y < .29) vy = Math.abs(vy) + .014;
-    if (animal.y > .86) vy = -Math.abs(vy) - .014;
+    if (animal.y > (deep ? .91 : .86)) vy = -Math.abs(vy) - .014;
     if (target && target.until > time) {
       const aimX = target.x + Math.cos(animal.phase) * .12;
       const aimY = target.y + Math.sin(animal.phase) * .105;
@@ -238,7 +241,7 @@ export function initAquarium(aquarium, reduction, {ambient = false} = {}) {
     animal.vx += (vx - animal.vx) * blend;
     animal.vy += (vy - animal.vy) * blend;
     animal.x = Math.max(.035, Math.min(.965, animal.x + animal.vx * seconds));
-    animal.y = Math.max(.16, Math.min(.91, animal.y + animal.vy * seconds));
+    animal.y = Math.max(.16, Math.min(deep ? .95 : .91, animal.y + animal.vy * seconds));
     if (Math.abs(animal.vx) > .014) animal.right = animal.vx > 0;
   }
 
