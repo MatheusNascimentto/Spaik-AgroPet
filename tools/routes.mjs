@@ -1,5 +1,5 @@
 export const routes = [
-  {key: 'inicio', path: '/', source: 'index.html', label: 'Início', title: 'Spaik AgroPet | Pet shop e aquarismo em Capão Bonito', description: 'Rações, petiscos, produtos para aves, acessórios e aquarismo em Capão Bonito. Consulte pelo WhatsApp ou visite a Spaik AgroPet.'},
+  {key: 'inicio', path: '/', source: 'index.html', label: 'Início', title: 'Spaik AgroPet | Pet shop e aquarismo', description: 'Rações, petiscos, produtos para aves, acessórios e aquarismo. Consulte pelo WhatsApp ou visite a Spaik AgroPet.'},
   {key: 'produtos', path: '/produtos/', source: 'pages/produtos.html', label: 'Produtos', title: 'Produtos | Spaik AgroPet', description: 'Conheça as categorias da Spaik AgroPet, de rações e alimentos para aves a acessórios e aquarismo.'},
   {key: 'aquarismo', path: '/aquarismo/', source: 'pages/aquarismo.html', label: 'Aquarismo', title: 'Aquarismo | Spaik AgroPet', description: 'Explore o aquário interativo da Spaik AgroPet em Capão Bonito.'},
   {key: 'o-spike', path: '/o-spike/', source: 'pages/o-spike.html', label: 'O Spike', title: 'O Spike da Spaik | Spaik AgroPet', description: 'Conheça a homenagem ao Spike, o Fox Paulistinha que inspirou o nome da Spaik AgroPet.'},

@@ -147,7 +147,12 @@ export function initSpikeGuides() {
     const bubble = stage.querySelector('.spike-guide-bubble');
     const poses = makePosePlayer(dog);
     stage.classList.add('is-ready');
-    return {stage, dog, bubble, poses, current: 0, onScroll: stage.dataset.spikeGuide === 'scroll'};
+    return {
+      stage, dog, bubble, poses, current: 0,
+      onScroll: stage.dataset.spikeGuide === 'scroll',
+      fromRight: stage.dataset.guideFrom === 'right',
+      stopAt: Number(stage.dataset.guideStop),
+    };
   });
   if (!guides.length) return;
 
@@ -171,7 +176,7 @@ export function initSpikeGuides() {
     let unfinished = false;
 
     for (const guide of guides) {
-      const {stage, dog, bubble, poses, onScroll} = guide;
+      const {stage, dog, bubble, poses, onScroll, fromRight, stopAt} = guide;
       const rect = stage.getBoundingClientRect();
       const onscreen = rect.bottom > 0 && rect.top < viewHeight;
       const intended = scrollY > 12 || location.hash === '#loja' || location.hash === '#produtos-da-loja';
@@ -188,11 +193,13 @@ export function initSpikeGuides() {
 
       const progress = guide.current;
       const walk = clamp(progress / .84, 0, 1);
-      const left = -Math.min(28, rect.width * .065);
-      const stop = rect.width * .36 - dog.offsetWidth / 2;
-      const x = lerp(left, stop, walk);
-      const traveled = x - left;
-      const stride = clamp(dog.offsetWidth * .61, 46, 84);
+      const width = dog.offsetWidth;
+      const bleed = Math.min(28, rect.width * .065);
+      const start = fromRight ? rect.width - width + bleed : -bleed;
+      const stop = rect.width * stopAt - width / 2;
+      const x = lerp(start, stop, walk);
+      const traveled = Math.abs(x - start);
+      const stride = clamp(width * .61, 46, 84);
       const bob = (reduced.matches ? 1.15 : 2.7) * Math.sin(traveled / stride * Math.PI * 2) ** 2;
       const y = -lerp(36, 0, walk) - (walk < 1 ? bob : 0);
       const appearance = clamp(progress * 12, 0, 1);

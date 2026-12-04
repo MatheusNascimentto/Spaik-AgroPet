@@ -9,10 +9,12 @@ const config = JSON.parse(await get('site.config.json'));
 const html = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
-const {name, domain, phone, whatsapp, email, address, hours, links, media, featured, categories} = config;
+const {name, domain, socialOrigin, phone, whatsapp, email, address, hours, links, media, featured, categories} = config;
 const chat = (message) => 'https://wa.me/' + whatsapp + '?text=' +
   encodeURIComponent('Olá! Vim pelo site da Spaik AgroPet. ' + message);
 const canonical = domain ? new URL('/', domain) : null;
+const shareOrigin = canonical || (socialOrigin ? new URL('/', socialOrigin) : null);
+const shareImage = shareOrigin ? new URL('/assets/brand/spaik-compartilhar.jpg', shareOrigin) : null;
 
 if (canonical && canonical.protocol !== 'https:') {
   throw new Error('Configure o domínio com https:// no site.config.json.');
@@ -92,26 +94,35 @@ const fill = (template, values) => template.replace(/\{\{(\w+)\}\}/g, (_, key) =
 async function writeRoute(route) {
   const target = new URL('.' + route.path, output);
   const pageUrl = canonical ? new URL(route.path, canonical).href : null;
-  const metadata = (pageUrl
-    ? '<link rel="canonical" href="' + html(pageUrl) + '">\n  ' +
-      '<meta property="og:url" content="' + html(pageUrl) + '">\n  ' +
-      '<meta property="og:image" content="' + html(new URL(media.poster, canonical)) + '">'
-    : '<meta name="robots" content="noindex, nofollow">') +
-    (route.key === 'inicio' ? '\n  <script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>' : '');
+  const metadata = [
+    pageUrl ? '<link rel="canonical" href="' + html(pageUrl) + '">' : '<meta name="robots" content="noindex, nofollow">',
+    ...(shareImage ? [
+      '<meta property="og:url" content="' + html(new URL(route.path, shareOrigin)) + '">',
+      '<meta property="og:image" content="' + html(shareImage) + '">',
+      '<meta property="og:image:type" content="image/jpeg">',
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+      '<meta property="og:image:alt" content="Logo da Spaik AgroPet">',
+    ] : []),
+    ...(route.key === 'inicio' ? ['<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>'] : []),
+  ].join('\n  ');
   const navigation = routes.map(({key, label, path}) =>
     '<a href="' + path + '"' + (key === route.key ? ' aria-current="page"' : '') + '>' + html(label) + '</a>').join('\n        ');
   const aquariumPage = route.key === 'aquarismo';
+  const aquariumSeams = route.key === 'inicio' ? ['top', 'bottom'].map((edge) =>
+    '<div class="aquarium-seam aquarium-seam-' + edge + '" aria-hidden="true">' + '<i></i>'.repeat(6) + '</div>').join('\n      ') : '';
   const content = fill(await get(route.source), {
     ...templateData,
     aquarium: fill(aquariumTemplate, {
       heading: aquariumPage ? 'h1' : 'h2',
+      aquariumSeams,
       aquariumLink: aquariumPage ? '#aquarismo-na-loja' : '/aquarismo/#aquarismo-na-loja',
       aquariumLabel: aquariumPage ? 'Veja o aquarismo da loja' : 'Conheça nosso aquarismo',
     }),
     faq: fill(faqTemplate, templateData),
-    guideStore: fill(guideTemplate, {trigger: 'scroll', greeting: 'Vem ver a Spaik por dentro!'}),
-    guideProducts: fill(guideTemplate, {trigger: 'scroll', greeting: 'Olha o que você encontra aqui!'}),
-    guideVisit: fill(guideTemplate, {trigger: 'visible', greeting: 'Oi! Vem que eu te mostro a loja.'}),
+    guideStore: fill(guideTemplate, {trigger: 'scroll', from: 'left', stop: '.26', greeting: 'Vem ver a Spaik por dentro!'}),
+    guideProducts: fill(guideTemplate, {trigger: 'scroll', from: 'right', stop: '.74', greeting: 'Olha o que você encontra aqui!'}),
+    guideVisit: fill(guideTemplate, {trigger: 'visible', from: 'left', stop: '.36', greeting: 'Oi! Vem que eu te mostro a loja.'}),
   });
   const page = fill(layout, {...templateData, content, navigation, metadata, pageKey: route.key,
     title: html(route.title), description: html(route.description)});

@@ -41,7 +41,18 @@ for (const [, path] of css.matchAll(/url\('\/([^']+)'\)/g)) assets.add(path);
 await Promise.all([...assets].map((path) => access(new URL(path, dist))));
 
 assert(home.includes('Aqui, seu pet é de casa.') && home.includes('id="duvidas"'));
+assert(home.includes('id="spike-welcome-title">Oi, eu sou <em>o Spaik!</em>'));
+assert(!home.match(/<meta property="og:(?:title|description)"[^>]*Capão Bonito/));
+const shareOrigin = config.domain || config.socialOrigin;
+if (shareOrigin) {
+  const shareImage = new URL('/assets/brand/spaik-compartilhar.jpg', shareOrigin);
+  assert(home.includes('<meta property="og:image" content="' + shareImage + '">'));
+  await access(new URL('.' + shareImage.pathname, dist));
+}
 assert.equal((home.match(/data-spike-guide="scroll"/g) || []).length, 2);
+assert(home.includes('data-guide-from="left" data-guide-stop=".26"'));
+assert(home.includes('data-guide-from="right" data-guide-stop=".74"'));
+assert(home.includes('aquarium-seam-top') && home.includes('aquarium-seam-bottom'));
 assert(!home.includes('home-delivery-title'));
 assert.equal((home.match(/\sdata-slide\b(?=\s)/g) || []).length, 3);
 assert(aquarium.includes('data-aquarium') && aquarium.includes('data-shark'));
