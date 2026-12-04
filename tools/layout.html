@@ -83,10 +83,22 @@
         <address>{{address}}</address>
         <p class="footer-hours">{{footerHours}}</p>
         <div class="footer-contact">
-          <a class="footer-route" href="{{map}}">Ver rota no Google Maps</a>
-          <a href="{{whatsapp}}">WhatsApp</a>
-          <a href="{{telephone}}">{{phone}}</a>
-          <a href="mailto:{{email}}">E-mail</a>
+          <a class="footer-contact-primary" href="{{whatsapp}}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 11.8a8.9 8.9 0 0 1-13 7.9L3 21l1.4-4.6a8.8 8.8 0 1 1 16.5-4.6Z"/><path d="M9 8.5c.4 3 2.4 5 5.5 5.5l1-1.1-1.8-1.2-.8.6a4.1 4.1 0 0 1-2.1-2.1l.6-.8-1.2-1.8L9 8.5Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="{{map}}" aria-label="Como chegar pelo Google Maps">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-6.2 6-11a6 6 0 1 0-12 0c0 4.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+            <span>Como chegar</span>
+          </a>
+          <a class="footer-contact-phone" href="{{telephone}}" aria-label="Ligar para {{phone}}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 16v2.3a2.1 2.1 0 0 1-2.4 2.1A16.7 16.7 0 0 1 3.6 5.9a2.1 2.1 0 0 1 2.1-2.4H8l1.2 4.2-1.6 1.6a13.6 13.6 0 0 0 7.1 7.1l1.6-1.6 4.2 1.2Z"/></svg>
+            <span>{{phone}}</span>
+          </a>
+          <a href="mailto:{{email}}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            <span>E-mail</span>
+          </a>
         </div>
       </div>
     </div>

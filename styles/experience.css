@@ -815,14 +815,60 @@ html:has(body[data-page="aquarismo"]) { scroll-padding-top: var(--header-height)
 .footer-hours { margin-bottom: .15rem; }
 .footer-contact {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  justify-items: start;
-  align-items: center;
-  gap: .35rem;
-  margin-top: .27rem;
+  width: min(100%, 19rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: .42rem;
+  margin-top: .65rem;
+  container-type: inline-size;
 }
+.footer-contact a {
+  display: flex;
+  align-items: center;
+  gap: clamp(.25rem, 2.6cqw, .54rem);
+  min-height: 2.65rem;
+  padding: .47rem clamp(.33rem, 3.15cqw, .65rem);
+  border: 1px solid #8cb3b875;
+  border-radius: .58rem;
+  background: #0e4454;
+  font-size: clamp(.74rem, 4.55cqw, .86rem);
+  line-height: 1.16;
+  font-weight: 790;
+}
+.footer-contact svg {
+  flex: none;
+  width: clamp(.85rem, 5.5cqw, 1.04rem);
+  height: auto;
+  fill: none;
+  stroke: #ffc389;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.footer-contact-phone span {
+  font-size: clamp(.7rem, 4.2cqw, .8rem);
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+@container (max-width: 16rem) {
+  .footer-contact a { padding-inline: .32rem; gap: .31rem; }
+  .footer-contact svg { width: .85rem; }
+  .footer-contact-phone span { font-size: clamp(.65rem, calc(5.5cqw - .1rem), .74rem); }
+}
+.footer-contact .footer-contact-primary {
+  background: #ff933b;
+  border-color: #ff933b;
+  color: var(--ink);
+}
+.footer-contact a:hover {
+  background: #ffac60;
+  border-color: #ffac60;
+  color: var(--ink);
+}
+.footer-contact-primary svg, .footer-contact a:hover svg { stroke: currentColor; }
+.footer-contact a:focus-visible { outline-offset: 2px; }
 .footer-socials { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .7rem; }
-.footer-socials a, .footer-contact a {
+.footer-socials a {
   display: inline-flex;
   align-items: center;
   gap: .28rem;
@@ -833,7 +879,7 @@ html:has(body[data-page="aquarismo"]) { scroll-padding-top: var(--header-height)
   font-size: .74rem;
   font-weight: 740;
 }
-.footer-socials a:hover, .footer-contact a:hover {
+.footer-socials a:hover {
   border-color: var(--orange);
   background: var(--orange);
   color: var(--ink);
